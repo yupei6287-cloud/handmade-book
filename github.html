@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日月星與毛根的低語 — 混合媒材手工書線上展</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F4F0E8',
+            paper: '#FAF7F0',
+            charcoal: '#2C2A27',
+            muted: '#6E685F',
+            terracotta: '#C86D51',
+            sage: '#6F806E',
+            kraft: '#C7B293',
+            kraftDark: '#9A8261',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --book-shadow: 0 30px 65px -18px rgba(44, 42, 39, 0.28), 0 12px 26px -12px rgba(44, 42, 39, 0.16);
+    }
+
+    html, body {
+      background-color: #F4F0E8;
+      color: #2C2A27;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 美術館展廳亞麻紙張背景紋理 */
+    .gallery-bg {
+      background-color: #F4F0E8;
+      background-image:
+        radial-gradient(rgba(44, 42, 39, 0.032) 1px, transparent 0),
+        radial-gradient(rgba(200, 109, 81, 0.025) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* 書本 3D 舞台 */
+    .book-stage {
+      perspective: 1800px;
+    }
+
+    .book-shell {
+      position: relative;
+      box-shadow: var(--book-shadow);
+      border-radius: 10px;
+      transition: transform 0.22s ease-out, max-width 0.5s cubic-bezier(0.22, 1, 0.36, 1), aspect-ratio 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* 書脊中縫立體陰影 */
+    .spine-gutter {
+      background: linear-gradient(
+        90deg,
+        rgba(44, 42, 39, 0) 0%,
+        rgba(44, 42, 39, 0.06) 32%,
+        rgba(44, 42, 39, 0.22) 50%,
+        rgba(44, 42, 39, 0.05) 68%,
+        rgba(44, 42, 39, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* 動態藝廊側光層 */
+    .photo-lighting-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 18;
+      background: radial-gradient(
+        circle at var(--light-x, 50%) var(--light-y, 35%),
+        rgba(255, 250, 238, 0.22) 0%,
+        rgba(255, 250, 238, 0.05) 40%,
+        rgba(38, 34, 28, 0.14) 100%
+      );
+      mix-blend-mode: soft-light;
+    }
+
+    .photo-depth-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 19;
+      box-shadow:
+        inset 0 0 28px rgba(44, 42, 39, 0.14),
+        inset 0 2px 6px rgba(255, 252, 244, 0.28);
+    }
+
+    /* 異材質底紋 */
+    .canvas-linen {
+      background-color: #EFE8D9;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(110, 95, 70, 0.065) 0px, rgba(110, 95, 70, 0.065) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(110, 95, 70, 0.055) 0px, rgba(110, 95, 70, 0.055) 1px, transparent 1px, transparent 4px);
+    }
+
+    .paper-cream {
+      background-color: #FBF8F1;
+      background-image:
+        radial-gradient(rgba(120, 100, 75, 0.06) 0.8px, transparent 0.8px),
+        linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(235,226,208,0.22) 100%);
+      background-size: 14px 14px, 100% 100%;
+    }
+
+    .paper-kraft {
+      background-color: #C7B293;
+      background-image:
+        repeating-linear-gradient(35deg, rgba(90, 70, 45, 0.055) 0, rgba(90, 70, 45, 0.055) 1px, transparent 1px, transparent 5px),
+        radial-gradient(rgba(60, 46, 30, 0.08) 0.9px, transparent 0.9px),
+        linear-gradient(155deg, #D3C1A4 0%, #B79F7D 100%);
+      background-size: 100% 100%, 12px 12px, 100% 100%;
+    }
+
+    .paper-marbled-yellow {
+      background-color: #F3E8A6;
+      background-image:
+        radial-gradient(ellipse at 25% 30%, rgba(226, 198, 92, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 65%, rgba(205, 178, 120, 0.45) 0%, transparent 58%),
+        radial-gradient(ellipse at 45% 80%, rgba(255, 250, 224, 0.7) 0%, transparent 45%),
+        repeating-linear-gradient(-25deg, rgba(160, 130, 50, 0.07) 0px, rgba(160, 130, 50, 0.07) 2px, transparent 2px, transparent 10px);
+    }
+
+    /* 翻頁動畫 */
+    .spread-enter-next {
+      animation: flipInNext 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .spread-enter-prev {
+      animation: flipInPrev 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes flipInNext {
+      0% { opacity: 0.3; transform: rotateY(12deg) scale(0.985); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+    @keyframes flipInPrev {
+      0% { opacity: 0.3; transform: rotateY(-12deg) scale(0.985); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+
+    /* 互動掀開「2D」牛皮紙標籤 */
+    .kraft-flap {
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+    .kraft-flap.is-open {
+      transform: perspective(600px) rotateX(132deg);
+      box-shadow: 0 -10px 20px rgba(44, 42, 39, 0.22);
+    }
+
+    /* 撕紙邊緣效果 */
+    .torn-edge-left {
+      clip-path: polygon(0 0, 96% 1%, 99% 6%, 94% 12%, 98% 19%, 95% 27%, 99% 35%, 94% 43%, 98% 52%, 95% 60%, 99% 69%, 94% 78%, 98% 87%, 95% 95%, 99% 100%, 0 100%);
+    }
+    .torn-edge-top {
+      clip-path: polygon(0 6%, 7% 2%, 14% 7%, 22% 1%, 31% 6%, 40% 2%, 49% 7%, 58% 1%, 67% 6%, 76% 2%, 85% 7%, 93% 2%, 100% 6%, 100% 100%, 0 100%);
+    }
+
+    /* 牛皮紙波浪條立體陰影 */
+    .wave-strip {
+      filter: drop-shadow(0 6px 5px rgba(44, 42, 39, 0.26));
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .wave-strip:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 9px 8px rgba(44, 42, 39, 0.34));
+    }
+
+    /* 放大鏡鏡片 */
+    #magnifier-lens {
+      position: fixed;
+      width: 174px;
+      height: 174px;
+      border-radius: 9999px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 16px 38px rgba(44, 42, 39, 0.32), inset 0 0 18px rgba(44, 42, 39, 0.12);
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 60;
+      display: none;
+      background: #FAF7F0;
+    }
+    #magnifier-clone {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    /* 自訂捲軸 */
+    .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: rgba(44, 42, 39, 0.05); border-radius: 999px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(154, 130, 97, 0.48); border-radius: 999px; }
+    .thin-scroll::-webkit-scrollbar-thumb:hover { background: rgba(200, 109, 81, 0.72); }
+
+    /* Toast 提示 */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="gallery-bg min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-charcoal">
+
+  <!-- 頂部展廳導覽列 -->
+  <header class="w-full border-b border-charcoal/10 bg-linen/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 標題區 -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-terracotta/15 border border-terracotta/30 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 32 32" class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="16" cy="16" r="5.5" />
+            <path d="M16 4.5v3M16 24.5v3M4.5 16h3M24.5 16h3M7.8 7.8l2.1 2.1M22.1 22.1l2.1 2.1M24.2 7.8l-2.1 2.1M9.9 22.1l-2.1 2.1" stroke-linecap="round"/>
+            <path d="M13.8 15.2c.4.8 1 .8 1.4 0M16.8 15.2c.4.8 1 .8 1.4 0M13.8 18c1.1 1.1 3.3 1.1 4.4 0" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="font-serif text-base sm:text-lg font-bold tracking-wide text-charcoal truncate">
+            日月星與毛根的低語
+          </h1>
+          <p class="text-[11px] sm:text-xs text-muted tracking-wider truncate">
+            混合媒材手工書線上展
+          </p>
+        </div>
+      </div>
+
+      <!-- 工具列按鈕 -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="toggle-magnifier-btn"
+          class="px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-charcoal/15 bg-paper hover:border-terracotta/50 hover:text-terracotta transition-all flex items-center gap-1.5 shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            <path d="M11 8v6M8 11h6" stroke-linecap="round" class="opacity-70"/>
+          </svg>
+          <span>放大鏡模式</span>
+          <span id="mag-status-dot" class="w-1.5 h-1.5 rounded-full bg-charcoal/25"></span>
+        </button>
+
+        <button id="toggle-notes-btn"
+          class="px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-sage/35 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-all flex items-center gap-1.5 shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>策展筆記</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主觀展區 -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex flex-col items-center justify-center">
+    <!-- 當前頁面標題列 -->
+    <div class="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+      <div>
+        <div class="flex items-center gap-2 text-xs text-terracotta font-medium tracking-widest uppercase">
+          <span id="current-page-label">01 / 07</span>
+          <span class="text-charcoal/25">•</span>
+          <span id="current-page-type">COVER · 封面</span>
+          <span id="photo-source-badge" class="ml-1 px-2 py-0.5 rounded-full bg-terracotta/15 text-terracotta text-[10px] tracking-normal normal-case font-medium">
+            實體攝影
+          </span>
+        </div>
+        <h2 id="current-page-title" class="font-serif text-xl sm:text-2xl font-bold text-charcoal mt-0.5">
+          棉麻布面印染：微笑日月星
+        </h2>
+      </div>
+      <p class="text-xs text-muted flex items-center gap-1.5">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span>
+        點擊書頁左右側、使用方向鍵或左右滑動翻閱；滑鼠移動可改變側光角度
+      </p>
+    </div>
+
+    <!-- 展桌與側欄 -->
+    <div class="w-full flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 lg:gap-8">
+      <!-- 3D 翻書舞台 -->
+      <div class="flex-1 w-full flex flex-col items-center justify-center min-h-[390px] sm:min-h-[480px]">
+        <div class="book-stage w-full flex items-center justify-center">
+          <!-- 左箭頭 -->
+          <button id="prev-btn" aria-label="上一頁"
+            class="hidden md:flex shrink-0 mr-4 w-11 h-11 rounded-full bg-paper border border-charcoal/15 text-charcoal shadow-sm hover:bg-terracotta hover:text-white hover:border-terracotta transition-all items-center justify-center disabled:opacity-30 disabled:pointer-events-none">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- 書本本體 -->
+          <div id="book-container" class="book-shell w-full max-w-[340px] sm:max-w-[390px] aspect-[3/4.05] bg-paper relative select-none overflow-hidden">
+            <div id="spread-viewport" class="w-full h-full relative"></div>
+            <div id="lighting-overlay" class="photo-lighting-overlay"></div>
+            <div class="photo-depth-vignette"></div>
+
+            <!-- 左/右點擊翻頁熱區 -->
+            <div id="click-zone-prev" title="點擊翻到上一頁"
+              class="absolute inset-y-0 left-0 w-[13%] z-20 cursor-pointer hover:bg-charcoal/[0.03] transition-colors"></div>
+            <div id="click-zone-next" title="點擊翻到下一頁"
+              class="absolute inset-y-0 right-0 w-[13%] z-20 cursor-pointer hover:bg-charcoal/[0.03] transition-colors"></div>
+          </div>
+
+          <!-- 右箭頭 -->
+          <button id="next-btn" aria-label="下一頁"
+            class="hidden md:flex shrink-0 ml-4 w-11 h-11 rounded-full bg-paper border border-charcoal/15 text-charcoal shadow-sm hover:bg-terracotta hover:text-white hover:border-terracotta transition-all items-center justify-center disabled:opacity-30 disabled:pointer-events-none">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 行動版翻頁列 -->
+        <div class="flex md:hidden items-center justify-center gap-4 mt-5">
+          <button id="prev-btn-mobile"
+            class="px-4 py-2 rounded-full bg-paper border border-charcoal/15 text-xs font-medium text-charcoal shadow-sm disabled:opacity-30">
+            ← 上一頁
+          </button>
+          <span id="mobile-counter" class="text-xs font-serif text-muted">1 / 7</span>
+          <button id="next-btn-mobile"
+            class="px-4 py-2 rounded-full bg-paper border border-charcoal/15 text-xs font-medium text-charcoal shadow-sm disabled:opacity-30">
+            下一頁 →
+          </button>
+        </div>
+      </div>
+
+      <!-- 策展筆記側邊欄 -->
+      <aside id="curator-panel"
+        class="w-full lg:w-80 xl:w-96 shrink-0 bg-paper/95 border border-charcoal/10 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-all">
+        <div>
+          <div class="flex items-center justify-between border-b border-charcoal/10 pb-3 mb-4">
+            <span class="font-serif text-sm font-bold text-sage tracking-wider flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4M12 16h.01" stroke-linecap="round"/>
+              </svg>
+              策展筆記與媒材
+            </span>
+            <span id="note-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-terracotta/12 text-terracotta font-medium">
+              封面
+            </span>
+          </div>
+
+          <h3 id="curator-heading" class="font-serif text-lg font-bold text-charcoal mb-2">
+            棉麻布面印染：微笑日月星
+          </h3>
+          <p id="curator-description" class="text-sm text-charcoal/80 leading-relaxed mb-4"></p>
+
+          <div class="mb-4">
+            <p class="text-[11px] text-muted uppercase tracking-widest mb-2">使用媒材 Materials</p>
+            <div id="curator-materials" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="bg-linen/85 border border-charcoal/8 rounded-xl p-3.5">
+            <p class="text-[11px] font-medium text-sage tracking-wider mb-1">✦ 觀摩重點 / 互動提示</p>
+            <p id="curator-tip" class="text-xs text-muted leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- 純觀展鎖定標示 -->
+        <div class="mt-5 pt-4 border-t border-charcoal/10 flex items-center justify-between text-[11px] text-muted">
+          <span class="flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-sage" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            純觀展模式（作品已鎖定）
+          </span>
+          <span>唯讀展覽</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- 底部快速索引縮圖列 -->
+  <footer class="w-full border-t border-charcoal/10 bg-paper/85 backdrop-blur-sm py-3.5 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div id="thumbnail-strip" class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto thin-scroll pb-1"></div>
+    </div>
+  </footer>
+
+  <!-- 圓形高倍率放大鏡 -->
+  <div id="magnifier-lens">
+    <div id="magnifier-clone"></div>
+  </div>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-charcoal text-paper text-xs shadow-lg opacity-0 pointer-events-none translate-y-2"></div>
+
+  <script>
+    /**
+     * 7 個手工書跨頁資料與內建 SVG + CSS 異材質肌理
+     */
+    const spreads = [
+      {
+        id: 'cover',
+        indexLabel: '01 / 07',
+        typeLabel: 'COVER · 封面',
+        shortTitle: '封面',
+        title: '棉麻布面印染：微笑日月星',
+        isSpread: false,
+        materials: ['米白棉麻布', '手工印章拓印', '紅橘棕藍印泥', '金色立體星星'],
+        description:
+          '以米白色棉麻布包裹封面，重複拓印紅、橘、棕與藍色的笑臉太陽與彎月印章，並在右上角點綴一顆閃爍的金色立體星星，開啟整本手工書的溫潤手作氣息。',
+        tip: '移動滑鼠可感受藝廊側光在布紋上的柔和移動；也可開啟「放大鏡模式」細看拓印線條與布面經緯。',
+        render: () => `
+          <div class="w-full h-full canvas-linen relative overflow-hidden p-4 flex items-center justify-center">
+            <svg viewBox="0 0 360 486" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <g id="stamp-sun-moon">
+                  <path d="M22 -28 A34 34 0 1 1 22 28 A23 23 0 1 0 22 -28 Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="-6" cy="0" r="14" fill="none" stroke="currentColor" stroke-width="2.6"/>
+                  <path d="M-11 -2 c1.5 2.5 3.5 2.5 5 0M-1 -2 c1.5 2.5 3.5 2.5 5 0M-10 4 c3 3 7 3 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M-6 -20 l-2.5 4.5 h5zM-26 0 l4.5 -2.5 v5zM-6 20 l-2.5 -4.5 h5zM-20 -14 l1.5 4.5 3.5 -3zM-20 14 l1.5 -4.5 3.5 3z" fill="currentColor" opacity="0.88"/>
+                  <circle cx="29" cy="-4" r="1.8" fill="currentColor"/>
+                  <circle cx="33" cy="2" r="1.8" fill="currentColor"/>
+                  <path d="M27 7 c2 2 5 2 6.5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+              </defs>
+              <!-- 紅、橘、棕、藍印染日月星 -->
+              <use href="#stamp-sun-moon" transform="translate(86 88) rotate(-14) scale(1.05)" color="#B84B39" opacity="0.86"/>
+              <use href="#stamp-sun-moon" transform="translate(262 126) rotate(18) scale(1.1)" color="#D4842E" opacity="0.86"/>
+              <use href="#stamp-sun-moon" transform="translate(112 246) rotate(10) scale(1.08)" color="#7D5535" opacity="0.85"/>
+              <use href="#stamp-sun-moon" transform="translate(268 300) rotate(-22) scale(1.02)" color="#2E4C73" opacity="0.84"/>
+              <use href="#stamp-sun-moon" transform="translate(96 392) rotate(-8) scale(0.95)" color="#C86D51" opacity="0.82"/>
+              <use href="#stamp-sun-moon" transform="translate(248 418) rotate(24) scale(0.92)" color="#B58E2A" opacity="0.82"/>
+              <!-- 右上角金色立體星星 -->
+              <g transform="translate(302 58) rotate(12)" style="filter: drop-shadow(0 3px 3px rgba(44,42,39,0.28));">
+                <polygon points="0,-16 4.7,-5.2 16.5,-4.2 7.5,3.5 10.2,15 0,8.8 -10.2,15 -7.5,3.5 -16.5,-4.2 -4.7,-5.2" fill="#E6C25A" stroke="#B68B22" stroke-width="1.5"/>
+                <polygon points="0,-12 3.2,-3.6 11.5,-3 5.2,2.4 7,10.5 0,6.2" fill="#F8E28C" opacity="0.75"/>
+              </g>
+            </svg>
+            <!-- 左側裝訂折痕陰影 -->
+            <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-charcoal/20 to-transparent pointer-events-none"></div>
+          </div>
+        `
+      },
+      {
+        id: 'spread-1',
+        indexLabel: '02 / 07',
+        typeLabel: 'SPREAD 01 · 跨頁 1',
+        shortTitle: '2D標籤',
+        title: '「2D」牛皮紙標籤與「好棒」紙條',
+        isSpread: true,
+        materials: ['撕邊印染白紙', '橘棕色太陽印章', '微黃「好棒」紙條', '可掀開「2D」牛皮紙標籤'],
+        description:
+          '左頁拼貼撕邊的橘棕色太陽印章白紙與微黃色的「好棒」紙條；右側貼有一張立體的「2D」牛皮紙標籤，點擊即可互動掀開，呈現平面與立體之間的轉換趣味。',
+        tip: '試著直接點擊右側寫著「2D」的牛皮紙標籤，體驗翻開紙片的小驚喜！',
+        render: () => `
+          <div class="w-full h-full grid grid-cols-2 relative paper-cream">
+            <!-- 左頁：撕邊印染白紙 + 好棒紙條 -->
+            <div class="relative overflow-hidden p-4 sm:p-5 border-r border-charcoal/10">
+              <div class="absolute inset-3 bg-[#FCF9F2] torn-edge-left shadow-md p-3">
+                <svg viewBox="0 0 260 320" class="w-full h-full">
+                  <g transform="translate(88 92) rotate(-10)" color="#C86D3B">
+                    <circle cx="0" cy="0" r="36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="14 3"/>
+                    <path d="M-12 -5 c3 5 7 5 10 0M2 -5 c3 5 7 5 10 0M-14 11 c7 7 21 7 28 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M0 -54 l-6 12 h12zM0 54 l-6 -12 h12zM-54 0 l12 -6 v12zM54 0 l-12 -6 v12zM-38 -38 l5 12 7 -7zM38 38 l-5 -12 -7 7zM38 -38 l-12 5 7 7zM-38 38 l12 -5 -7 -7z" fill="currentColor" opacity="0.88"/>
+                  </g>
+                  <g transform="translate(152 218) rotate(14)" color="#B4762F">
+                    <circle cx="0" cy="0" r="32" fill="none" stroke="currentColor" stroke-width="3.2"/>
+                    <path d="M-10 -4 c3 4 6 4 9 0M1 -4 c3 4 6 4 9 0M-11 9 c6 6 16 6 22 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M0 -48 l-5 10 h10zM0 48 l-5 -10 h10zM-48 0 l10 -5 v10zM48 0 l-10 -5 v10z" fill="currentColor" opacity="0.85"/>
+                  </g>
+                </svg>
+              </div>
+              <!-- 微黃「好棒」紙條 -->
+              <div class="absolute right-3 top-1/2 -translate-y-1/2 w-20 sm:w-24 py-5 px-2 bg-[#F6E8A9] shadow-md rotate-[3deg] border border-[#DFCE82] flex items-center justify-center">
+                <span class="font-serif text-lg sm:text-xl font-bold text-[#6E5C2E] tracking-widest" style="writing-mode: vertical-rl;">好棒</span>
+              </div>
+            </div>
+
+            <!-- 右頁：可掀開的「2D」牛皮紙標籤 -->
+            <div class="relative overflow-hidden paper-cream p-5 flex items-center justify-center">
+              <!-- 底層隱藏的印染圖案 -->
+              <div class="w-40 h-48 sm:w-44 sm:h-52 rounded-md border border-dashed border-charcoal/20 bg-linen/80 flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-xs text-sage font-medium tracking-widest mb-1">OPENED</span>
+                <p class="font-serif text-sm text-charcoal/80">從平面標籤翻開<br/>走向立體世界</p>
+                <div class="mt-2 w-8 h-8 rounded-full border-2 border-terracotta/50 flex items-center justify-center text-terracotta text-xs">✦</div>
+              </div>
+              <!-- 可點擊掀開的上層牛皮紙片 -->
+              <button id="flap-2d-btn" type="button" title="點擊掀開 2D 標籤"
+                class="kraft-flap absolute w-40 h-48 sm:w-44 sm:h-52 paper-kraft rounded-sm shadow-xl border border-kraftDark/40 flex flex-col items-center justify-center cursor-pointer z-20">
+                <span class="font-serif text-4xl sm:text-5xl font-bold text-charcoal tracking-wider">2D</span>
+                <span class="mt-3 text-[11px] text-charcoal/70 bg-paper/50 px-2.5 py-0.5 rounded-full">點擊掀開標籤</span>
+              </button>
+            </div>
+            <div class="spine-gutter absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-10"></div>
+          </div>
+        `
+      },
+      {
+        id: 'spread-2',
+        indexLabel: '03 / 07',
+        typeLabel: 'SPREAD 02 · 跨頁 2',
+        shortTitle: '毛根拼貼',
+        title: '立體毛根拼貼與活動眼珠',
+        isSpread: true,
+        materials: ['深綠/淺綠/紅毛根', '綠色泡棉方塊', '桃紅色輕黏土', '金色細繩', '活動眼珠'],
+        description:
+          '極富雕塑感的跨頁：深綠、淺綠與紅色毛根捲曲纏繞，穿插綠色泡棉方塊、桃紅色輕黏土邊緣與閃亮的金色細繩曲線，最後點綴兩顆會隨著視線微動的黑色活動眼珠。',
+        tip: '移動滑鼠時，黑色活動眼珠會微微跟隨轉動；開啟放大鏡可以細看絨毛質感與層疊陰影。',
+        render: () => `
+          <div class="w-full h-full relative paper-cream overflow-hidden">
+            <svg viewBox="0 0 720 490" class="w-full h-full">
+              <defs>
+                <filter id="plush-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#2C2A27" flood-opacity="0.28"/>
+                </filter>
+              </defs>
+              <!-- 桃紅色輕黏土邊緣 -->
+              <path d="M52 72 C95 45, 165 65, 148 118 C132 162, 65 152, 46 112 Z" fill="#F2B8B0" filter="url(#plush-shadow)"/>
+              <path d="M565 365 C625 335, 688 370, 675 425 C662 465, 588 455, 558 415 Z" fill="#F2B8B0" filter="url(#plush-shadow)"/>
+              <path d="M40 355 C75 330, 125 352, 118 405 C110 442, 58 432, 38 398 Z" fill="#F5C3BC" opacity="0.92" filter="url(#plush-shadow)"/>
+
+              <!-- 綠色泡棉方塊 -->
+              <g filter="url(#plush-shadow)">
+                <rect x="200" y="135" width="58" height="52" rx="10" transform="rotate(-14 229 161)" fill="#4D9B66"/>
+                <rect x="330" y="210" width="64" height="56" rx="11" transform="rotate(18 362 238)" fill="#5AA873"/>
+                <rect x="445" y="118" width="52" height="48" rx="9" transform="rotate(-8 471 142)" fill="#428958"/>
+                <rect x="255" y="305" width="56" height="50" rx="10" transform="rotate(22 283 330)" fill="#62AE7A"/>
+              </g>
+
+              <!-- 深綠與淺綠毛根捲曲纏繞 -->
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#plush-shadow)">
+                <path d="M120 260 C165 140, 290 120, 310 240 C330 350, 210 390, 175 290" stroke="#2D4A2D" stroke-width="18"/>
+                <path d="M120 260 C165 140, 290 120, 310 240 C330 350, 210 390, 175 290" stroke="#3F663F" stroke-width="12" stroke-dasharray="3 5"/>
+                <path d="M365 130 C445 85, 555 155, 515 265 C485 345, 385 320, 410 235" stroke="#345634" stroke-width="19"/>
+                <path d="M365 130 C445 85, 555 155, 515 265 C485 345, 385 320, 410 235" stroke="#537D4D" stroke-width="12" stroke-dasharray="3 5"/>
+                <path d="M180 395 C265 445, 425 435, 535 345" stroke="#4D784B" stroke-width="16"/>
+                <path d="M180 395 C265 445, 425 435, 535 345" stroke="#6E9C69" stroke-width="10" stroke-dasharray="3 4"/>
+              </g>
+
+              <!-- 紅色毛根捲花 -->
+              <g filter="url(#plush-shadow)">
+                <circle cx="242" cy="112" r="28" fill="#A62A2A"/>
+                <circle cx="242" cy="112" r="18" fill="#C43B3B" stroke="#8C1E1E" stroke-width="3" stroke-dasharray="4 3"/>
+                <circle cx="498" cy="292" r="26" fill="#A62A2A"/>
+                <circle cx="498" cy="292" r="16" fill="#C43B3B" stroke="#8C1E1E" stroke-width="3" stroke-dasharray="4 3"/>
+                <circle cx="388" cy="368" r="22" fill="#B22F2F"/>
+              </g>
+
+              <!-- 金色細繩曲線 -->
+              <path d="M90 155 C210 40, 395 190, 465 95 C525 18, 635 160, 585 275 C530 395, 295 455, 165 345"
+                fill="none" stroke="#C9A23A" stroke-width="4.2" stroke-linecap="round" style="filter: drop-shadow(0 2px 2px rgba(44,42,39,0.28));"/>
+              <path d="M90 155 C210 40, 395 190, 465 95 C525 18, 635 160, 585 275 C530 395, 295 455, 165 345"
+                fill="none" stroke="#F4DC82" stroke-width="1.4" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+              <!-- 兩顆黑色活動眼珠 -->
+              <g transform="translate(302 206)" filter="url(#plush-shadow)">
+                <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#D8D2C5" stroke-width="2"/>
+                <circle class="googly-pupil" cx="2" cy="1" r="10.5" fill="#1E1C1A"/>
+                <circle cx="-3" cy="-4" r="3" fill="#FFFFFF" opacity="0.85"/>
+              </g>
+              <g transform="translate(432 238)" filter="url(#plush-shadow)">
+                <circle cx="0" cy="0" r="18" fill="#FFFFFF" stroke="#D8D2C5" stroke-width="2"/>
+                <circle class="googly-pupil" cx="-2" cy="2" r="9.5" fill="#1E1C1A"/>
+                <circle cx="-5" cy="-3" r="2.8" fill="#FFFFFF" opacity="0.85"/>
+              </g>
+            </svg>
+            <div class="spine-gutter absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-10"></div>
+          </div>
+        `
+      },
+      {
+        id: 'spread-3',
+        indexLabel: '04 / 07',
+        typeLabel: 'SPREAD 03 · 跨頁 3',
+        shortTitle: 'AI速寫',
+        title: 'AI / SU STUDIO 手繪速寫',
+        isSpread: true,
+        materials: ['撕邊厚白紙', '棕色鋼筆/簽字筆', '淡黃色大理石紋渲染薄紙'],
+        description:
+          '撕邊厚紙上以隨性卻俐落的棕色鋼筆線條勾勒出「AI」、「SU STUDIO」招牌與小人偶插畫，右側覆蓋一角淡黃色大理石紋渲染薄紙，為單色速寫注入柔和的色塊平衡。',
+        tip: '用放大鏡細看棕色筆觸的粗細變化與右下角水染薄紙的雲霧肌理。',
+        render: () => `
+          <div class="w-full h-full grid grid-cols-2 relative bg-[#EFE9DD]">
+            <!-- 左頁與跨頁撕邊厚紙 -->
+            <div class="col-span-2 relative p-5 sm:p-7">
+              <div class="w-full h-full paper-cream torn-edge-top shadow-md relative overflow-hidden p-4 sm:p-6">
+                <svg viewBox="0 0 680 420" class="w-full h-full" fill="none" stroke="#5A4230" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- 左側手繪輪廓 -->
+                  <path d="M95 360 C82 260, 128 190, 185 170 C215 160, 232 195, 222 250 C212 300, 175 340, 165 380" stroke-width="3.2"/>
+                  <path d="M70 110 l45 -18 l52 22 l-45 20 z" stroke-width="2.8"/>
+                  <circle cx="118" cy="86" r="14" stroke-width="2.5"/>
+                  <path d="M108 100 c4 12 18 14 24 0" stroke-width="2.2"/>
+
+                  <!-- AI 字樣 -->
+                  <text x="380" y="68" fill="#5A4230" stroke="none" font-family="Noto Sans TC" font-size="38" font-weight="700" letter-spacing="4">AI</text>
+
+                  <!-- 小人偶插畫窗框 -->
+                  <rect x="372" y="95" width="165" height="105" rx="4" stroke-width="2.8"/>
+                  <circle cx="435" cy="138" r="13" stroke-width="2.4"/>
+                  <path d="M425 126 l-4 -10M433 125 l0 -12M442 126 l5 -10" stroke-width="2.2"/>
+                  <path d="M422 152 c5 22 22 22 26 0" stroke-width="2.4"/>
+                  <path d="M422 170 l-8 14M448 170 l8 14" stroke-width="2.4"/>
+                  <!-- 架子小物 -->
+                  <path d="M485 118 h36 M485 148 h36 M485 178 h36" stroke-width="2.2"/>
+                  <circle cx="495" cy="140" r="4" fill="#5A4230" stroke="none"/>
+                  <circle cx="510" cy="140" r="4" fill="#5A4230" stroke="none"/>
+                  <circle cx="502" cy="170" r="4" fill="#5A4230" stroke="none"/>
+
+                  <!-- SU STUDIO 招牌 -->
+                  <path d="M398 202 v28 M502 202 v28" stroke-width="2.6"/>
+                  <rect x="366" y="228" width="178" height="46" rx="6" stroke-width="3.2" fill="#FAF7F0"/>
+                  <text x="455" y="260" text-anchor="middle" fill="#5A4230" stroke="none" font-family="Noto Sans TC" font-size="23" font-weight="700" letter-spacing="2">SU STUDIO</text>
+                </svg>
+
+                <!-- 右下角淡黃色大理石紋渲染薄紙 -->
+                <div class="absolute right-0 bottom-0 w-[44%] h-[42%] paper-marbled-yellow shadow-md opacity-90"
+                  style="clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);"></div>
+              </div>
+            </div>
+            <div class="spine-gutter absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-10"></div>
+          </div>
+        `
+      },
+      {
+        id: 'spread-4',
+        indexLabel: '05 / 07',
+        typeLabel: 'SPREAD 04 · 跨頁 4',
+        shortTitle: '展覽速寫',
+        title: '展覽現場速寫筆記與手工縫線',
+        isSpread: true,
+        materials: ['粗筆觸棕色簽字筆', '手工裝訂縫線', '黃藍日月星印花布邊緣'],
+        description:
+          '記錄展覽現場的觀察：「製作之房」、「03. 從平面到立體…」字樣、建築線條與人物背影速寫；中央可見手工縫線的裝訂痕跡，底部則微微透出黃藍印花棉布的邊緣。',
+        tip: '留意畫面中央虛線般的棕色手工裝訂縫線，以及右下角探出頭來的黃藍星星印花布邊緣。',
+        render: () => `
+          <div class="w-full h-full relative paper-cream overflow-hidden">
+            <!-- 底部微微露出的黃藍印花布邊緣 -->
+            <div class="absolute bottom-0 inset-x-0 h-8 bg-[#F4D348] border-t-2 border-[#2A4C82]/40 flex items-center justify-around px-6 overflow-hidden">
+              <span class="text-[#2A4C82] text-sm">★</span>
+              <span class="w-5 h-5 rounded-full bg-[#E66C3E] inline-block"></span>
+              <span class="text-[#2A4C82] text-base">✚</span>
+              <span class="text-[#2A4C82] text-sm">★</span>
+              <span class="w-5 h-5 rounded-full bg-[#E66C3E] inline-block"></span>
+              <span class="text-[#2A4C82] text-base">✚</span>
+            </div>
+
+            <svg viewBox="0 0 720 470" class="w-full h-full relative z-10" fill="none" stroke="#5B4028" stroke-linecap="round" stroke-linejoin="round">
+              <!-- 左頁：製作之房與筆記 -->
+              <rect x="64" y="48" width="138" height="44" rx="4" stroke-width="3.2"/>
+              <text x="133" y="78" text-anchor="middle" fill="#5B4028" stroke="none" font-family="Noto Serif TC" font-size="22" font-weight="700">製作之房</text>
+              <path d="M98 92 l-12 20 M168 92 l12 20" stroke-width="2.5"/>
+
+              <!-- 人物背影 -->
+              <circle cx="132" cy="148" r="22" stroke-width="3"/>
+              <path d="M92 225 C94 185, 170 185, 172 225" stroke-width="3.2"/>
+              <rect x="114" y="192" width="36" height="32" rx="5" stroke-width="2.6"/>
+
+              <!-- 03. 從平面到立體… -->
+              <rect x="64" y="262" width="215" height="122" rx="6" stroke-width="3"/>
+              <text x="82" y="294" fill="#5B4028" stroke="none" font-family="Noto Serif TC" font-size="17" font-weight="700">03. 從平面到立體…</text>
+              <rect x="86" y="314" width="42" height="32" rx="3" stroke-width="2.4"/>
+              <path d="M132 330 h16" stroke-width="2.4"/>
+              <rect x="152" y="314" width="42" height="32" rx="3" stroke-width="2.4"/>
+              <path d="M198 330 h16" stroke-width="2.4"/>
+              <rect x="218" y="314" width="42" height="32" rx="3" stroke-width="2.4"/>
+
+              <!-- 右頁：戴帽人物與建築線條 -->
+              <path d="M405 145 h160 M405 168 h160 M445 145 v75 M525 145 v75" stroke-width="3"/>
+              <rect x="458" y="162" width="54" height="44" stroke-width="2.4"/>
+              <circle cx="472" cy="178" r="2" fill="#5B4028" stroke="none"/>
+              <circle cx="486" cy="178" r="2" fill="#5B4028" stroke="none"/>
+              <circle cx="500" cy="178" r="2" fill="#5B4028" stroke="none"/>
+
+              <!-- 戴帽人物 -->
+              <path d="M435 288 h72 c-4 -30 -68 -30 -72 0 z" stroke-width="3"/>
+              <circle cx="471" cy="316" r="24" stroke-width="2.8"/>
+              <path d="M462 313 v2 M480 313 v2 M464 324 c4 4 10 4 14 0" stroke-width="2.4"/>
+              <path d="M438 358 c10 -22 56 -22 66 0" stroke-width="2.8"/>
+
+              <!-- 太陽方框與樹枝 -->
+              <rect x="572" y="255" width="96" height="96" rx="3" stroke-width="3"/>
+              <circle cx="620" cy="303" r="18" stroke-width="2.8"/>
+              <path d="M620 272 v10 M620 324 v10 M589 303 h10 M641 303 h10 M598 281 l7 7 M635 318 l7 7 M642 281 l-7 7 M605 318 l-7 7" stroke-width="2.6"/>
+
+              <path d="M615 80 C595 110, 640 135, 610 180 M580 120 l35 12 M650 108 l-28 24" stroke-width="2.6"/>
+            </svg>
+
+            <!-- 中央手工裝訂縫線 -->
+            <div class="absolute inset-y-4 left-1/2 -translate-x-1/2 w-1 flex flex-col justify-between items-center z-20 pointer-events-none">
+              <span class="w-1 h-6 bg-[#7A5D3A] rounded-full opacity-80"></span>
+              <span class="w-1 h-6 bg-[#7A5D3A] rounded-full opacity-80"></span>
+              <span class="w-1 h-6 bg-[#7A5D3A] rounded-full opacity-80"></span>
+              <span class="w-1 h-6 bg-[#7A5D3A] rounded-full opacity-80"></span>
+              <span class="w-1 h-6 bg-[#7A5D3A] rounded-full opacity-80"></span>
+              <span class="w-1 h-6 bg-[#7A5D3A] rounded-full opacity-80"></span>
+              <span class="w-1 h-6 bg-[#7A5D3A] rounded-full opacity-80"></span>
+            </div>
+            <div class="spine-gutter absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-10"></div>
+          </div>
+        `
+      },
+      {
+        id: 'spread-5',
+        indexLabel: '06 / 07',
+        typeLabel: 'SPREAD 05 · 跨頁 5',
+        shortTitle: '波浪摺紙',
+        title: '牛皮紙波浪摺紙與渲染薄紙',
+        isSpread: true,
+        materials: ['粗纖維牛皮紙板', '立體波浪摺紙條', '淡黃水墨渲染薄紙'],
+        description:
+          '左頁在粗纖維灰棕色牛皮紙板上貼附多條立體摺疊的波浪狀牛皮紙條，透過折痕角度製造韻律感與投影；右頁則是淡黃色水墨渲染的皺褶薄紙，兩側以牛皮紙條細心固定。',
+        tip: '移動滑鼠改變側光角度，並滑過左側的每一條牛皮紙波浪條，感受浮雕般的立體陰影。',
+        render: () => `
+          <div class="w-full h-full grid grid-cols-2 relative">
+            <!-- 左頁：牛皮紙板 + 波浪摺紙條 -->
+            <div class="relative paper-kraft p-4 sm:p-5 overflow-hidden border-r border-charcoal/20 flex flex-col justify-around">
+              <div class="wave-strip h-7 sm:h-8 w-[84%] ml-2 rounded-[2px]"
+                style="transform: rotate(-4deg); background: linear-gradient(90deg,#BFA886 0%,#DECDB0 18%,#9F8764 38%,#E0CFAF 58%,#A68D6A 78%,#D4C2A2 100%);"></div>
+              <div class="wave-strip h-7 sm:h-8 w-[76%] ml-8 rounded-[2px]"
+                style="transform: rotate(3deg); background: linear-gradient(90deg,#D5C3A5 0%,#A38B69 24%,#E0D0B4 48%,#9E8663 72%,#CFC0A3 100%);"></div>
+              <div class="wave-strip h-8 sm:h-9 w-[90%] ml-1 rounded-[2px]"
+                style="transform: rotate(-1.5deg); background: linear-gradient(90deg,#A8906D 0%,#DFCEB0 20%,#9B825F 44%,#E3D4B8 68%,#AD9572 100%);"></div>
+              <div class="wave-strip h-7 sm:h-8 w-[72%] ml-10 rounded-[2px]"
+                style="transform: rotate(5deg); background: linear-gradient(90deg,#D9C8AA 0%,#A48C68 30%,#E2D3B7 58%,#A08764 85%,#CBB898 100%);"></div>
+              <div class="wave-strip h-7 sm:h-8 w-[82%] ml-3 rounded-[2px]"
+                style="transform: rotate(-6deg); background: linear-gradient(90deg,#B8A07E 0%,#E1D1B3 25%,#9F8663 52%,#DBC9AA 78%,#A9916E 100%);"></div>
+            </div>
+
+            <!-- 右頁：淡黃色水墨渲染皺褶薄紙 + 兩側牛皮紙條固定 -->
+            <div class="relative paper-marbled-yellow p-5 overflow-hidden flex items-center justify-center">
+              <!-- 自然皺褶斜紋光影 -->
+              <div class="absolute inset-0 pointer-events-none"
+                style="background: repeating-linear-gradient(118deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 14px, rgba(140,115,45,0.08) 28px, transparent 48px);"></div>
+              <!-- 左側固定牛皮紙條 -->
+              <div class="absolute inset-y-4 left-2 w-5 paper-kraft shadow-md rotate-[-1.5deg] border border-kraftDark/30"></div>
+              <!-- 右側固定牛皮紙條 -->
+              <div class="absolute inset-y-6 right-2 w-5 paper-kraft shadow-md rotate-[1.2deg] border border-kraftDark/30"></div>
+            </div>
+            <div class="spine-gutter absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-10"></div>
+          </div>
+        `
+      },
+      {
+        id: 'back-cover',
+        indexLabel: '07 / 07',
+        typeLabel: 'BACK COVER · 封底',
+        shortTitle: '封底',
+        title: '黃藍日月星印花棉麻布',
+        isSpread: false,
+        materials: ['復古棉麻印花布', '黃色彎月', '橘紅笑臉太陽', '深藍十字與星星'],
+        description:
+          '封底以滿版復古棉麻印花布收尾，飽和的黃色彎月溫柔抱著橘紅色笑臉太陽，周圍散落著深藍色十字與小星星，為整本手工書畫下溫暖而明亮的句點。',
+        tip: '翻閱完整本手工書後，您可以透過底部縮圖快速回到任一跨頁，或開啟放大鏡細細重溫每一處手作細節。',
+        render: () => `
+          <div class="w-full h-full canvas-linen relative overflow-hidden p-4 flex items-center justify-center">
+            <svg viewBox="0 0 360 486" class="w-full h-full">
+              <defs>
+                <g id="fabric-moon-sun">
+                  <!-- 黃色彎月 -->
+                  <path d="M18 -40 A44 44 0 1 0 18 40 A28 28 0 1 1 18 -40 Z" fill="#F4D348" stroke="#2C2A27" stroke-width="2.6" stroke-linejoin="round"/>
+                  <ellipse cx="-24" cy="-10" rx="4.5" ry="6" fill="#2C2A27"/>
+                  <path d="M-28 6 c3 3 7 3 10 0" fill="none" stroke="#2C2A27" stroke-width="2.4" stroke-linecap="round"/>
+                  <!-- 橘紅笑臉太陽 -->
+                  <circle cx="14" cy="0" r="19" fill="#E66C3E" stroke="#2C2A27" stroke-width="2.4"/>
+                  <path d="M6 -3 c2 3 4 3 6 0M16 -3 c2 3 4 3 6 0M7 6 c4 4 10 4 14 0" fill="none" stroke="#2C2A27" stroke-width="2.1" stroke-linecap="round"/>
+                  <path d="M14 -27 l-3.5 6 h7zM14 27 l-3.5 -6 h7zM41 0 l-6 -3.5 v7zM33 -19 l-6 2 3.5 4.5zM33 19 l-6 -2 3.5 -4.5z" fill="#F4D348" stroke="#2C2A27" stroke-width="1.6"/>
+                </g>
+              </defs>
+              <!-- 深藍十字與星星 -->
+              <g fill="#2A4C82" stroke="#1E355B" stroke-width="1">
+                <path d="M52 46 h8 v10 h10 v8 h-10 v10 h-8 v-10 h-10 v-8 h10 z" transform="rotate(8 56 60)"/>
+                <path d="M292 64 h7 v9 h9 v7 h-9 v9 h-7 v-9 h-9 v-7 h9 z" transform="rotate(-10 295 78)"/>
+                <path d="M46 410 h7 v9 h9 v7 h-9 v9 h-7 v-9 h-9 v-7 h9 z"/>
+                <polygon points="184,32 188,43 199,44 191,51 193,62 184,56 175,62 177,51 169,44 180,43"/>
+                <polygon points="282,256 286,267 297,268 289,275 291,286 282,280 273,286 275,275 267,268 278,267"/>
+                <polygon points="154,432 158,442 168,443 160,450 162,460 154,454 146,460 148,450 140,443 150,442"/>
+              </g>
+              <!-- 黃色彎月與橘紅太陽印花 -->
+              <use href="#fabric-moon-sun" transform="translate(132 142) rotate(-6) scale(1.12)"/>
+              <use href="#fabric-moon-sun" transform="translate(262 186) rotate(8) scale(0.96)"/>
+              <use href="#fabric-moon-sun" transform="translate(106 324) rotate(5) scale(1.02)"/>
+              <use href="#fabric-moon-sun" transform="translate(254 374) rotate(-8) scale(1.12)"/>
+            </svg>
+            <div class="absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-charcoal/20 to-transparent pointer-events-none"></div>
+          </div>
+        `
+      }
+    ];
+
+    // 狀態
+    let currentIndex = 0;
+    let magnifierEnabled = false;
+    let touchStartX = 0;
+
+    // 固定對應 GitHub Pages 同資料夾內的實體照片
+    const fixedPhotos = [
+      'page1.jpg',
+      'page2.jpg',
+      'page3.jpg',
+      'page4.jpg',
+      'page5.jpg',
+      'page6.jpg',
+      'page7.jpg'
+    ];
+
+    // DOM 參照
+    const bookContainer = document.getElementById('book-container');
+    const spreadViewport = document.getElementById('spread-viewport');
+    const lightingOverlay = document.getElementById('lighting-overlay');
+    const currentPageLabel = document.getElementById('current-page-label');
+    const currentPageType = document.getElementById('current-page-type');
+    const currentPageTitle = document.getElementById('current-page-title');
+    const mobileCounter = document.getElementById('mobile-counter');
+    const noteBadge = document.getElementById('note-badge');
+    const curatorHeading = document.getElementById('curator-heading');
+    const curatorDescription = document.getElementById('curator-description');
+    const curatorMaterials = document.getElementById('curator-materials');
+    const curatorTip = document.getElementById('curator-tip');
+    const curatorPanel = document.getElementById('curator-panel');
+    const thumbnailStrip = document.getElementById('thumbnail-strip');
+    const magnifierLens = document.getElementById('magnifier-lens');
+    const magnifierClone = document.getElementById('magnifier-clone');
+    const toggleMagBtn = document.getElementById('toggle-magnifier-btn');
+    const magStatusDot = document.getElementById('mag-status-dot');
+
+    /**
+     * 取得某頁的 HTML：直接讀取固定的 page1.jpg ~ page7.jpg
+     */
+    function getSpreadMarkup(index) {
+      const photoUrl = fixedPhotos[index];
+      return `
+        <div class="w-full h-full relative bg-[#EDE7DB] overflow-hidden">
+          <img src="${photoUrl}" alt="${spreads[index].title}" class="w-full h-full object-cover select-none" draggable="false" />
+          ${spreads[index].isSpread ? '<div class="spine-gutter absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-10"></div>' : ''}
+        </div>
+      `;
+    }
+
+    /**
+     * 渲染底部縮圖列
+     */
+    function buildThumbnails() {
+      thumbnailStrip.innerHTML = spreads.map((s, idx) => {
+        const active = idx === currentIndex;
+        return `
+          <button data-index="${idx}"
+            class="thumb-item shrink-0 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl border transition-all ${
+              active ? 'border-terracotta bg-terracotta/10 shadow-sm' : 'border-charcoal/10 bg-paper hover:border-charcoal/30'
+            }">
+            <div class="w-12 h-8 rounded overflow-hidden border border-charcoal/15 bg-linen flex items-center justify-center relative">
+              <img src="${fixedPhotos[idx]}" alt="${s.shortTitle}" class="w-full h-full object-cover" />
+            </div>
+            <span class="text-[11px] font-medium ${active ? 'text-terracotta' : 'text-muted'}">
+              ${idx + 1}. ${s.shortTitle}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      thumbnailStrip.querySelectorAll('.thumb-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.index);
+          if (target !== currentIndex) {
+            goToSpread(target, target > currentIndex ? 'next' : 'prev');
+          }
+        });
+      });
+    }
+
+    /**
+     * 切換跨頁
+     */
+    function goToSpread(index, direction = 'next') {
+      if (index < 0 || index >= spreads.length) return;
+      currentIndex = index;
+      const spread = spreads[currentIndex];
+
+      if (spread.isSpread) {
+        bookContainer.classList.remove('max-w-[340px]', 'sm:max-w-[390px]', 'aspect-[3/4.05]');
+        bookContainer.classList.add('max-w-[680px]', 'sm:max-w-[780px]', 'aspect-[1.48/1]');
+      } else {
+        bookContainer.classList.remove('max-w-[680px]', 'sm:max-w-[780px]', 'aspect-[1.48/1]');
+        bookContainer.classList.add('max-w-[340px]', 'sm:max-w-[390px]', 'aspect-[3/4.05]');
+      }
+
+      spreadViewport.className = 'w-full h-full relative ' + (direction === 'next' ? 'spread-enter-next' : 'spread-enter-prev');
+      spreadViewport.innerHTML = getSpreadMarkup(currentIndex);
+
+      // 綁定「2D」牛皮紙標籤掀開互動
+      const flapBtn = document.getElementById('flap-2d-btn');
+      if (flapBtn) {
+        flapBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          flapBtn.classList.toggle('is-open');
+        });
+      }
+
+      // 更新資訊列與策展欄
+      currentPageLabel.textContent = spread.indexLabel;
+      currentPageType.textContent = spread.typeLabel;
+      currentPageTitle.textContent = spread.title;
+      mobileCounter.textContent = `${currentIndex + 1} / ${spreads.length}`;
+      noteBadge.textContent = spread.shortTitle;
+      curatorHeading.textContent = spread.title;
+      curatorDescription.textContent = spread.description;
+      curatorTip.textContent = spread.tip;
+      curatorMaterials.innerHTML = spread.materials
+        .map(m => `<span class="text-xs px-2.5 py-1 rounded-full bg-linen border border-charcoal/10 text-charcoal/80">${m}</span>`)
+        .join('');
+
+      const atStart = currentIndex === 0;
+      const atEnd = currentIndex === spreads.length - 1;
+      document.getElementById('prev-btn').disabled = atStart;
+      document.getElementById('next-btn').disabled = atEnd;
+      document.getElementById('prev-btn-mobile').disabled = atStart;
+      document.getElementById('next-btn-mobile').disabled = atEnd;
+
+      buildThumbnails();
+      if (magnifierEnabled) syncMagnifierClone();
+    }
+
+    /**
+     * 放大鏡克隆同步
+     */
+    function syncMagnifierClone() {
+      const rect = spreadViewport.getBoundingClientRect();
+      magnifierClone.innerHTML = spreadViewport.innerHTML;
+      magnifierClone.style.width = `${rect.width}px`;
+      magnifierClone.style.height = `${rect.height}px`;
+    }
+
+    toggleMagBtn.addEventListener('click', () => {
+      magnifierEnabled = !magnifierEnabled;
+      if (magnifierEnabled) {
+        toggleMagBtn.classList.add('border-terracotta', 'text-terracotta', 'bg-terracotta/10');
+        magStatusDot.classList.replace('bg-charcoal/25', 'bg-terracotta');
+        bookContainer.style.cursor = 'crosshair';
+        syncMagnifierClone();
+      } else {
+        toggleMagBtn.classList.remove('border-terracotta', 'text-terracotta', 'bg-terracotta/10');
+        magStatusDot.classList.replace('bg-terracotta', 'bg-charcoal/25');
+        bookContainer.style.cursor = '';
+        magnifierLens.style.display = 'none';
+      }
+    });
+
+    /**
+     * 滑鼠移動：動態藝廊側光、微幅 3D 景深傾斜、活動眼珠微動、放大鏡
+     */
+    bookContainer.addEventListener('mousemove', (e) => {
+      const rect = spreadViewport.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+        magnifierLens.style.display = 'none';
+        return;
+      }
+
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      lightingOverlay.style.setProperty('--light-x', `${px}%`);
+      lightingOverlay.style.setProperty('--light-y', `${py}%`);
+
+      const rotateY = ((x / rect.width) - 0.5) * 4.5;
+      const rotateX = ((y / rect.height) - 0.5) * -3.5;
+      bookContainer.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+      // 活動眼珠微動
+      const pupils = spreadViewport.querySelectorAll('.googly-pupil');
+      if (pupils.length) {
+        const dx = ((x / rect.width) - 0.5) * 7;
+        const dy = ((y / rect.height) - 0.5) * 7;
+        pupils.forEach(p => p.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`));
+      }
+
+      if (!magnifierEnabled) return;
+      const zoom = 2.2;
+      const lensSize = 174;
+      magnifierLens.style.display = 'block';
+      magnifierLens.style.left = `${e.clientX - lensSize / 2}px`;
+      magnifierLens.style.top = `${e.clientY - lensSize / 2}px`;
+      magnifierClone.style.transform = `scale(${zoom})`;
+      magnifierClone.style.left = `${lensSize / 2 - x * zoom}px`;
+      magnifierClone.style.top = `${lensSize / 2 - y * zoom}px`;
+    });
+
+    bookContainer.addEventListener('mouseleave', () => {
+      magnifierLens.style.display = 'none';
+      bookContainer.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      lightingOverlay.style.setProperty('--light-x', '50%');
+      lightingOverlay.style.setProperty('--light-y', '35%');
+    });
+
+    // 策展筆記側欄開關
+    document.getElementById('toggle-notes-btn').addEventListener('click', () => {
+      curatorPanel.classList.toggle('hidden');
+    });
+
+    // 翻頁控制
+    document.getElementById('prev-btn').addEventListener('click', () => goToSpread(currentIndex - 1, 'prev'));
+    document.getElementById('next-btn').addEventListener('click', () => goToSpread(currentIndex + 1, 'next'));
+    document.getElementById('prev-btn-mobile').addEventListener('click', () => goToSpread(currentIndex - 1, 'prev'));
+    document.getElementById('next-btn-mobile').addEventListener('click', () => goToSpread(currentIndex + 1, 'next'));
+    document.getElementById('click-zone-prev').addEventListener('click', () => goToSpread(currentIndex - 1, 'prev'));
+    document.getElementById('click-zone-next').addEventListener('click', () => goToSpread(currentIndex + 1, 'next'));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToSpread(currentIndex + 1, 'next');
+      if (e.key === 'ArrowLeft') goToSpread(currentIndex - 1, 'prev');
+    });
+
+    bookContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    bookContainer.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff < -45) goToSpread(currentIndex + 1, 'next');
+      if (diff > 45) goToSpread(currentIndex - 1, 'prev');
+    }, { passive: true });
+
+    window.addEventListener('load', () => {
+      goToSpread(0, 'next');
+    });
+  </script>
+</body>
+</html>
